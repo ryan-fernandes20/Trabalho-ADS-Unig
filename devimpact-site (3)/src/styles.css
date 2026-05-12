@@ -1,0 +1,197 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&display=swap');
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-neon: var(--neon);
+  --color-neon-soft: var(--neon-soft);
+  --font-display: 'Orbitron', sans-serif;
+  --font-body: 'Rajdhani', sans-serif;
+}
+
+:root {
+  --radius: 0.5rem;
+  --background: oklch(0.13 0.01 160);
+  --foreground: oklch(0.96 0.02 140);
+  --card: oklch(0.18 0.015 160 / 0.6);
+  --card-foreground: oklch(0.96 0.02 140);
+  --popover: oklch(0.16 0.01 160);
+  --popover-foreground: oklch(0.96 0.02 140);
+  --primary: oklch(0.82 0.24 140);
+  --primary-foreground: oklch(0.10 0.01 160);
+  --secondary: oklch(0.22 0.02 160);
+  --secondary-foreground: oklch(0.96 0.02 140);
+  --muted: oklch(0.20 0.015 160);
+  --muted-foreground: oklch(0.70 0.02 140);
+  --accent: oklch(0.30 0.10 145);
+  --accent-foreground: oklch(0.96 0.02 140);
+  --destructive: oklch(0.60 0.24 25);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.30 0.05 145 / 0.3);
+  --input: oklch(0.20 0.02 160);
+  --ring: oklch(0.82 0.24 140);
+  --neon: oklch(0.82 0.24 140);
+  --neon-soft: oklch(0.82 0.24 140 / 0.5);
+
+  --gradient-hero: radial-gradient(ellipse at top, oklch(0.25 0.15 145 / 0.4), transparent 60%);
+  --gradient-neon: linear-gradient(135deg, oklch(0.82 0.24 140), oklch(0.65 0.20 155));
+  --shadow-neon: 0 0 20px oklch(0.82 0.24 140 / 0.5), 0 0 40px oklch(0.82 0.24 140 / 0.25);
+  --shadow-neon-strong: 0 0 30px oklch(0.82 0.24 140 / 0.8), 0 0 60px oklch(0.82 0.24 140 / 0.4);
+  --glass: oklch(0.18 0.015 160 / 0.4);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-background);
+    color: var(--color-foreground);
+    font-family: var(--font-body);
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -20%, oklch(0.82 0.24 140 / 0.15), transparent),
+      linear-gradient(oklch(0.82 0.24 140 / 0.04) 1px, transparent 1px),
+      linear-gradient(90deg, oklch(0.82 0.24 140 / 0.04) 1px, transparent 1px);
+    background-size: auto, 60px 60px, 60px 60px;
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: 0.02em;
+  }
+}
+
+@layer utilities {
+  .font-display { font-family: var(--font-display); }
+  .font-body { font-family: var(--font-body); }
+
+  .text-neon {
+    color: var(--neon);
+    text-shadow: 0 0 10px oklch(0.82 0.24 140 / 0.6), 0 0 24px oklch(0.82 0.24 140 / 0.35);
+  }
+
+  .text-neon-soft {
+    color: var(--neon);
+    text-shadow: 0 0 8px oklch(0.82 0.24 140 / 0.35);
+  }
+
+  .glow-neon {
+    box-shadow: var(--shadow-neon);
+  }
+
+  .glow-neon-strong {
+    box-shadow: var(--shadow-neon-strong);
+  }
+
+  .glass {
+    background: var(--glass);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid oklch(0.82 0.24 140 / 0.15);
+  }
+
+  .glass-hover {
+    transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .glass-hover:hover {
+    border-color: oklch(0.82 0.24 140 / 0.6);
+    box-shadow: 0 0 30px oklch(0.82 0.24 140 / 0.25), inset 0 0 20px oklch(0.82 0.24 140 / 0.05);
+    transform: translateY(-4px);
+  }
+
+  .gradient-text {
+    background: var(--gradient-neon);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .neon-border {
+    position: relative;
+  }
+  .neon-border::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    padding: 1px;
+    border-radius: inherit;
+    background: linear-gradient(135deg, var(--neon), transparent 50%, var(--neon));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .scanline {
+    background: repeating-linear-gradient(
+      to bottom,
+      transparent 0px,
+      transparent 2px,
+      oklch(0.82 0.24 140 / 0.03) 3px,
+      transparent 4px
+    );
+  }
+
+  @keyframes pulse-neon {
+    0%, 100% { opacity: 1; box-shadow: 0 0 20px oklch(0.82 0.24 140 / 0.5); }
+    50% { opacity: 0.85; box-shadow: 0 0 35px oklch(0.82 0.24 140 / 0.8); }
+  }
+  .animate-pulse-neon { animation: pulse-neon 3s ease-in-out infinite; }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+  }
+  .animate-float { animation: float 6s ease-in-out infinite; }
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-fade-up { animation: fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+  @keyframes scan {
+    0% { transform: translateY(-100%); }
+    100% { transform: translateY(100vh); }
+  }
+  .animate-scan { animation: scan 8s linear infinite; }
+
+  @keyframes grid-move {
+    0% { background-position: 0 0; }
+    100% { background-position: 60px 60px; }
+  }
+}
